@@ -11,6 +11,8 @@ so changes to the derive crate are recorded under the corresponding `uiautomatio
 
 ## Unreleased
 
+## 0.26.0 - 2026-12-12
+
 ### Changed
 
 - Updated to `windows v0.101.0` and `windows-core v0.101.0`. The minimum Rust version rises to 1.85,
