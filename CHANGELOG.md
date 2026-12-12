@@ -11,6 +11,24 @@ so changes to the derive crate are recorded under the corresponding `uiautomatio
 
 ## Unreleased
 
+## 0.26.0 - 2026-12-12
+
+### Changed
+
+- Updated to `windows v0.101.0` and `windows-core v0.101.0`. The minimum Rust version rises to 1.85,
+  which edition 2024 already required.
+- **Breaking:** the event handler traits and function aliases now require `Send + Sync`.
+  `CustomEventHandler`, `CustomPropertyChangedEventHandler`, `CustomStructureChangedEventHandler`
+  and `CustomFocusChangedEventHandler` gain `Send + Sync` supertraits, and the matching
+  `Custom*EventHandlerFn` aliases are `dyn Fn(..) + Send + Sync`. The `windows-core` `#[implement]`
+  macro requires this in 0.101 because UI Automation invokes handlers on a COM callback thread.
+  A handler that captured a non-thread-safe type such as `Rc` or `RefCell` must use `Arc` and
+  `Mutex` instead.
+- `Error::last_os_error()` uses `HRESULT::from_thread()` in place of the removed
+  `HRESULT::from_win32()`; the Win32-to-HRESULT mapping is unchanged.
+- BSTR properties are read through `BSTR::display()`, which replaces the `Display` implementation
+  removed in 0.101. Decoding behaviour is unchanged.
+
 ## 0.25.3 - 2026-11-21
 
 ### Changed

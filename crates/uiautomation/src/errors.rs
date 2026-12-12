@@ -3,7 +3,6 @@ use std::string::FromUtf8Error;
 use std::string::FromUtf16Error;
 
 use windows::Win32::Foundation::E_FAIL;
-use windows::Win32::Foundation::GetLastError;
 use windows::core::HRESULT;
 
 /// Error caused by unknown reason.
@@ -42,9 +41,7 @@ impl Error {
     }
 
     pub fn last_os_error() -> Error {
-        let error = unsafe { GetLastError() };
-        let result = HRESULT::from_win32(error.0);
-        result.into()
+        HRESULT::from_thread().into()
     }
 
     pub fn code(&self) -> i32 {

@@ -183,32 +183,32 @@ impl UIAnnotationPattern {
 
     pub fn get_type_nane(&self) -> Result<String> {
         let name = unsafe { self.pattern.CurrentAnnotationTypeName()? };
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     pub fn get_cached_type_nane(&self) -> Result<String> {
         let name = unsafe { self.pattern.CachedAnnotationTypeName()? };
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     pub fn get_author(&self) -> Result<String> {
         let author = unsafe { self.pattern.CurrentAuthor()? };
-        Ok(author.to_string())
+        Ok(author.display().to_string())
     }
 
     pub fn get_cached_author(&self) -> Result<String> {
         let author = unsafe { self.pattern.CachedAuthor()? };
-        Ok(author.to_string())
+        Ok(author.display().to_string())
     }
 
     pub fn get_datetime(&self) -> Result<String> {
         let datetime = unsafe { self.pattern.CurrentDateTime()? };
-        Ok(datetime.to_string())
+        Ok(datetime.display().to_string())
     }
 
     pub fn get_cached_datetime(&self) -> Result<String> {
         let datetime = unsafe { self.pattern.CachedDateTime()? };
-        Ok(datetime.to_string())
+        Ok(datetime.display().to_string())
     }
 
     pub fn get_target(&self) -> Result<UIElement> {
@@ -280,13 +280,13 @@ impl UIDragPattern {
     pub fn get_drop_effect(&self) -> Result<String> {
         let effect = unsafe { self.pattern.CurrentDropEffect()? };
 
-        Ok(effect.to_string())
+        Ok(effect.display().to_string())
     }
 
     pub fn get_cached_drop_effect(&self) -> Result<String> {
         let effect = unsafe { self.pattern.CachedDropEffect()? };
 
-        Ok(effect.to_string())
+        Ok(effect.display().to_string())
     }
 
     pub fn get_drop_effects(&self) -> Result<Vec<String>> {
@@ -327,12 +327,12 @@ pub struct UIDropTargetPattern {
 impl UIDropTargetPattern {
     pub fn get_drop_target_effect(&self) -> Result<String> {
         let effect = unsafe { self.pattern.CurrentDropTargetEffect()? };
-        Ok(effect.to_string())
+        Ok(effect.display().to_string())
     }
 
     pub fn get_cached_drop_target_effect(&self) -> Result<String> {
         let effect = unsafe { self.pattern.CachedDropTargetEffect()? };
-        Ok(effect.to_string())
+        Ok(effect.display().to_string())
     }
 
     pub fn get_drop_target_effects(&self) -> Result<Vec<String>> {
@@ -515,17 +515,17 @@ impl UILegacyIAccessiblePattern {
 
     pub fn get_name(&self) -> Result<String> {
         let name = unsafe { self.pattern.CurrentName()? };
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     pub fn get_value(&self) -> Result<String> {
         let value = unsafe { self.pattern.CurrentValue()? };
-        Ok(value.to_string())
+        Ok(value.display().to_string())
     }
 
     pub fn get_description(&self) -> Result<String> {
         let desc = unsafe { self.pattern.CurrentDescription()? };
-        Ok(desc.to_string())
+        Ok(desc.display().to_string())
     }
 
     pub fn get_role(&self) -> Result<u32> {
@@ -538,12 +538,12 @@ impl UILegacyIAccessiblePattern {
 
     pub fn get_help(&self) -> Result<String> {
         let help = unsafe { self.pattern.CurrentHelp()? };
-        Ok(help.to_string())
+        Ok(help.display().to_string())
     }
 
     pub fn get_keyboard_shortcut(&self) -> Result<String> {
         let shortcut = unsafe { self.pattern.CurrentKeyboardShortcut()? };
-        Ok(shortcut.to_string())
+        Ok(shortcut.display().to_string())
     }
 
     pub fn get_selection(&self) -> Result<Vec<UIElement>> {
@@ -553,7 +553,7 @@ impl UILegacyIAccessiblePattern {
 
     pub fn get_default_action(&self) -> Result<String> {
         let action = unsafe { self.pattern.CurrentDefaultAction()? };
-        Ok(action.to_string())
+        Ok(action.display().to_string())
     }
 
     pub fn get_cached_child_id(&self) -> Result<i32> {
@@ -562,17 +562,17 @@ impl UILegacyIAccessiblePattern {
 
     pub fn get_cached_name(&self) -> Result<String> {
         let name = unsafe { self.pattern.CachedName()? };
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     pub fn get_cached_value(&self) -> Result<String> {
         let value = unsafe { self.pattern.CachedValue()? };
-        Ok(value.to_string())
+        Ok(value.display().to_string())
     }
 
     pub fn get_cached_description(&self) -> Result<String> {
         let desc = unsafe { self.pattern.CachedDescription()? };
-        Ok(desc.to_string())
+        Ok(desc.display().to_string())
     }
 
     pub fn get_cached_role(&self) -> Result<u32> {
@@ -585,12 +585,12 @@ impl UILegacyIAccessiblePattern {
 
     pub fn get_cached_help(&self) -> Result<String> {
         let help = unsafe { self.pattern.CachedHelp()? };
-        Ok(help.to_string())
+        Ok(help.display().to_string())
     }
 
     pub fn get_cached_keyboard_shortcut(&self) -> Result<String> {
         let shortcut = unsafe { self.pattern.CachedKeyboardShortcut()? };
-        Ok(shortcut.to_string())
+        Ok(shortcut.display().to_string())
     }
 
     pub fn get_cached_selection(&self) -> Result<Vec<UIElement>> {
@@ -600,7 +600,7 @@ impl UILegacyIAccessiblePattern {
 
     pub fn get_cached_default_action(&self) -> Result<String> {
         let action = unsafe { self.pattern.CachedDefaultAction()? };
-        Ok(action.to_string())
+        Ok(action.display().to_string())
     }
 }
 
@@ -627,7 +627,7 @@ impl UIMultipleViewPattern {
 
     pub fn get_view_name(&self, view: i32) -> Result<String> {
         let name = unsafe { self.pattern.GetViewName(view)? };
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     pub fn set_current_view(&self, view: i32) -> Result<()> {
@@ -991,12 +991,12 @@ pub struct UISpreadsheetItemPattern {
 impl UISpreadsheetItemPattern {
     pub fn get_formula(&self) -> Result<String> {
         let formula = unsafe { self.pattern.CurrentFormula()? };
-        Ok(formula.to_string())
+        Ok(formula.display().to_string())
     }
 
     pub fn get_cached_formula(&self) -> Result<String> {
         let formula = unsafe { self.pattern.CachedFormula()? };
-        Ok(formula.to_string())
+        Ok(formula.display().to_string())
     }
 
     pub fn get_annotation_objects(&self) -> Result<Vec<UIElement>> {
@@ -1045,12 +1045,12 @@ impl UIStylesPattern {
 
     pub fn get_style_name(&self) -> Result<String> {
         let name = unsafe { self.pattern.CurrentStyleName()? };
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     pub fn get_cached_style_name(&self) -> Result<String> {
         let name = unsafe { self.pattern.CachedStyleName()? };
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     pub fn get_fill_color(&self) -> Result<i32> {
@@ -1063,12 +1063,12 @@ impl UIStylesPattern {
 
     pub fn get_fill_pattern_style(&self) -> Result<String> {
         let style = unsafe { self.pattern.CurrentFillPatternStyle()? };
-        Ok(style.to_string())
+        Ok(style.display().to_string())
     }
 
     pub fn get_cached_fill_pattern_style(&self) -> Result<String> {
         let style = unsafe { self.pattern.CachedFillPatternStyle()? };
-        Ok(style.to_string())
+        Ok(style.display().to_string())
     }
 
     pub fn get_fill_pattern_color(&self) -> Result<i32> {
@@ -1081,22 +1081,22 @@ impl UIStylesPattern {
 
     pub fn get_shape(&self) -> Result<String> {
         let shape = unsafe { self.pattern.CurrentShape()? };
-        Ok(shape.to_string())
+        Ok(shape.display().to_string())
     }
 
     pub fn get_cached_shape(&self) -> Result<String> {
         let shape = unsafe { self.pattern.CachedShape()? };
-        Ok(shape.to_string())
+        Ok(shape.display().to_string())
     }
 
     pub fn get_extended_properties(&self) -> Result<String> {
         let properties = unsafe { self.pattern.CurrentExtendedProperties()? };
-        Ok(properties.to_string())
+        Ok(properties.display().to_string())
     }
 
     pub fn get_cached_extended_properties(&self) -> Result<String> {
         let properties = unsafe { self.pattern.CachedExtendedProperties()? };
-        Ok(properties.to_string())
+        Ok(properties.display().to_string())
     }
 }
 
@@ -1357,7 +1357,7 @@ impl UITextRange {
 
     pub fn get_text(&self, max_length: i32) -> Result<String> {
         let text = unsafe { self.range.GetText(max_length)? };
-        Ok(text.to_string())
+        Ok(text.display().to_string())
     }
 
     pub fn move_text(&self, unit: TextUnit, count: i32) -> Result<i32> {
@@ -1607,12 +1607,12 @@ impl UIValuePattern {
 
     pub fn get_value(&self) -> Result<String> {
         let value = unsafe { self.pattern.CurrentValue()? };
-        Ok(value.to_string())
+        Ok(value.display().to_string())
     }
 
     pub fn get_cached_value(&self) -> Result<String> {
         let value = unsafe { self.pattern.CachedValue()? };
-        Ok(value.to_string())
+        Ok(value.display().to_string())
     }
 
     pub fn is_readonly(&self) -> Result<bool> {

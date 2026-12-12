@@ -362,7 +362,7 @@ impl Param<IUIAutomationFocusChangedEventHandler> for &UIFocusChangedEventHandle
 }
 
 /// Defines a custom handler for `IUIAutomationEventHandler`.
-pub trait CustomEventHandler {
+pub trait CustomEventHandler: Send + Sync {
     fn handle(&self, sender: &UIElement, event_type: UIEventType) -> Result<()>;
 }
 
@@ -378,7 +378,7 @@ where
 }
 
 /// Defines a custom handler function for `IUIAutomationEventHandler`.
-pub type CustomEventHandlerFn = dyn Fn(&UIElement, UIEventType) -> Result<()>;
+pub type CustomEventHandlerFn = dyn Fn(&UIElement, UIEventType) -> Result<()> + Send + Sync;
 
 impl From<Box<CustomEventHandlerFn>> for UIEventHandler {
     fn from(value: Box<CustomEventHandlerFn>) -> Self {
@@ -389,7 +389,7 @@ impl From<Box<CustomEventHandlerFn>> for UIEventHandler {
 }
 
 /// Defines a custom handler for `IUIAutomationPropertyChangedEventHandler`.
-pub trait CustomPropertyChangedEventHandler {
+pub trait CustomPropertyChangedEventHandler: Send + Sync {
     fn handle(&self, sender: &UIElement, property: UIProperty, new_value: Variant) -> Result<()>;
 }
 
@@ -406,7 +406,7 @@ where
 
 /// Defines a custom handler function for `IUIAutomationPropertyChangedEventHandler`.
 pub type CustomPropertyChangedEventHandlerFn =
-    dyn Fn(&UIElement, UIProperty, Variant) -> Result<()>;
+    dyn Fn(&UIElement, UIProperty, Variant) -> Result<()> + Send + Sync;
 
 impl From<Box<CustomPropertyChangedEventHandlerFn>> for UIPropertyChangedEventHandler {
     fn from(value: Box<CustomPropertyChangedEventHandlerFn>) -> Self {
@@ -417,7 +417,7 @@ impl From<Box<CustomPropertyChangedEventHandlerFn>> for UIPropertyChangedEventHa
 }
 
 /// Defines a custom handler for `IUIAutomationStructureChangedEventHandler`.
-pub trait CustomStructureChangedEventHandler {
+pub trait CustomStructureChangedEventHandler: Send + Sync {
     fn handle(
         &self,
         sender: &UIElement,
@@ -439,7 +439,7 @@ where
 
 /// Defines a custom handler function for `IUIAutomationStructureChangedEventHandler`.
 pub type CustomStructureChangedEventHandlerFn =
-    dyn Fn(&UIElement, StructureChangeType, Option<&[i32]>) -> Result<()>;
+    dyn Fn(&UIElement, StructureChangeType, Option<&[i32]>) -> Result<()> + Send + Sync;
 
 impl From<Box<CustomStructureChangedEventHandlerFn>> for UIStructureChangeEventHandler {
     fn from(value: Box<CustomStructureChangedEventHandlerFn>) -> Self {
@@ -450,7 +450,7 @@ impl From<Box<CustomStructureChangedEventHandlerFn>> for UIStructureChangeEventH
 }
 
 /// Defines a custom handler for `IUIAutomationFocusChangedEventHandler`.
-pub trait CustomFocusChangedEventHandler {
+pub trait CustomFocusChangedEventHandler: Send + Sync {
     fn handle(&self, sender: &UIElement) -> Result<()>;
 }
 
@@ -466,7 +466,7 @@ where
 }
 
 /// Defines a custom handler function for `IUIAutomationFocusChangedEventHandler`.
-pub type CustomFocusChangedEventHandlerFn = dyn Fn(&UIElement) -> Result<()>;
+pub type CustomFocusChangedEventHandlerFn = dyn Fn(&UIElement) -> Result<()> + Send + Sync;
 
 impl From<Box<CustomFocusChangedEventHandlerFn>> for UIFocusChangedEventHandler {
     fn from(value: Box<CustomFocusChangedEventHandlerFn>) -> Self {

@@ -559,7 +559,7 @@ impl TryInto<Value> for &Variant {
             let val = unsafe { self.get_data().date };
             Ok(Value::DATE(val))
         } else if vt == VT_BSTR || vt == VT_LPSTR {
-            let val = unsafe { self.get_data().bstrVal.to_string() };
+            let val = unsafe { self.get_data().bstrVal.display().to_string() };
             Ok(Value::STRING(val))
         } else if vt == VT_LPSTR {
             let val = unsafe {
@@ -713,7 +713,7 @@ impl TryInto<String> for &Variant {
                     _ => return Err(Error::new(ERR_TYPE, "Error Variant Type")),
                 }
             };
-            Ok(str.to_string())
+            Ok(str.display().to_string())
         }
     }
 }
@@ -1329,7 +1329,7 @@ impl SafeArray {
     /// Gets array values as `Vec<String>`.
     pub fn into_string_vector(&self) -> Result<Vec<String>> {
         let bstrs: Vec<BSTR> = self.into_vector(VT_BSTR)?;
-        let strings: Vec<String> = bstrs.iter().map(|s| s.to_string()).collect();
+        let strings: Vec<String> = bstrs.iter().map(|s| s.display().to_string()).collect();
         Ok(strings)
     }
 
