@@ -2,6 +2,7 @@
 name = "uiautomation"
 version = "0.26.0"
 edition = "2024"
+rust-version = "1.85"
 license = "Apache-2.0"
 authors = ["Steven Lee <leexgone@163.com>"]
 description = "UI Automation Framework for Windows"
