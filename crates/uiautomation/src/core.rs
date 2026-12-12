@@ -569,26 +569,26 @@ impl UIElement {
     pub fn get_name(&self) -> Result<String> {
         let name = unsafe { self.element.CurrentName()? };
 
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     /// Retrieves the cached name of the element.
     pub fn get_cached_name(&self) -> Result<String> {
         let name = unsafe { self.element.CachedName()? };
-        Ok(name.to_string())
+        Ok(name.display().to_string())
     }
 
     /// Retrieves the Microsoft UI Automation identifier of the element.
     pub fn get_automation_id(&self) -> Result<String> {
         let automation_id = unsafe { self.element.CurrentAutomationId()? };
 
-        Ok(automation_id.to_string())
+        Ok(automation_id.display().to_string())
     }
 
     /// Retrieves the cached Microsoft UI Automation identifier of the element.
     pub fn get_cached_automation_id(&self) -> Result<String> {
         let automation_id = unsafe { self.element.CachedAutomationId()? };
-        Ok(automation_id.to_string())
+        Ok(automation_id.display().to_string())
     }
 
     /// Retrieves the identifier of the process that hosts the element.
@@ -608,13 +608,13 @@ impl UIElement {
     pub fn get_classname(&self) -> Result<String> {
         let classname = unsafe { self.element.CurrentClassName()? };
 
-        Ok(classname.to_string())
+        Ok(classname.display().to_string())
     }
 
     /// Retrieves the cached class name of the element.
     pub fn get_cached_classname(&self) -> Result<String> {
         let classname = unsafe { self.element.CachedClassName()? };
-        Ok(classname.to_string())
+        Ok(classname.display().to_string())
     }
 
     /// Retrieves the control type of the element.
@@ -634,41 +634,41 @@ impl UIElement {
     pub fn get_localized_control_type(&self) -> Result<String> {
         let control_type = unsafe { self.element.CurrentLocalizedControlType()? };
 
-        Ok(control_type.to_string())
+        Ok(control_type.display().to_string())
     }
 
     /// Retrieves cached localized description of the control type of the element.
     pub fn get_cached_localized_control_type(&self) -> Result<String> {
         let control_type = unsafe { self.element.CachedLocalizedControlType()? };
-        Ok(control_type.to_string())
+        Ok(control_type.display().to_string())
     }
 
     /// Retrieves the accelerator key for the element.
     pub fn get_accelerator_key(&self) -> Result<String> {
         let accelerator_key = unsafe { self.element.CurrentAcceleratorKey()? };
 
-        Ok(accelerator_key.to_string())
+        Ok(accelerator_key.display().to_string())
     }
 
     /// Retrieves the cached accelerator key for the element.
     pub fn get_cached_accelerator_key(&self) -> Result<String> {
         let accelerator_key = unsafe { self.element.CachedAcceleratorKey()? };
 
-        Ok(accelerator_key.to_string())
+        Ok(accelerator_key.display().to_string())
     }
 
     /// Retrieves the access key character for the element.
     pub fn get_access_key(&self) -> Result<String> {
         let access_key = unsafe { self.element.CurrentAccessKey()? };
 
-        Ok(access_key.to_string())
+        Ok(access_key.display().to_string())
     }
 
     /// Retrieves the cached access key character for the element.
     pub fn get_cached_access_key(&self) -> Result<String> {
         let access_key = unsafe { self.element.CachedAccessKey()? };
 
-        Ok(access_key.to_string())
+        Ok(access_key.display().to_string())
     }
 
     /// Indicates whether the element has keyboard focus.
@@ -717,14 +717,14 @@ impl UIElement {
     pub fn get_help_text(&self) -> Result<String> {
         let text = unsafe { self.element.CurrentHelpText()? };
 
-        Ok(text.to_string())
+        Ok(text.display().to_string())
     }
 
     /// Retrieves the cached help text for the element.
     pub fn get_cached_help_text(&self) -> Result<String> {
         let text = unsafe { self.element.CachedHelpText()? };
 
-        Ok(text.to_string())
+        Ok(text.display().to_string())
     }
 
     /// Retrieves the culture identifier for the element.
@@ -801,14 +801,14 @@ impl UIElement {
     pub fn get_item_type(&self) -> Result<String> {
         let item_type = unsafe { self.element.CurrentItemType()? };
 
-        Ok(item_type.to_string())
+        Ok(item_type.display().to_string())
     }
 
     /// Retrieves a cached description of the type of UI item represented by the element.
     pub fn get_cached_item_type(&self) -> Result<String> {
         let item_type = unsafe { self.element.CachedItemType()? };
 
-        Ok(item_type.to_string())
+        Ok(item_type.display().to_string())
     }
 
     /// Indicates whether the element is off-screen.
@@ -845,14 +845,14 @@ impl UIElement {
     pub fn get_framework_id(&self) -> Result<String> {
         let id = unsafe { self.element.CurrentFrameworkId()? };
 
-        Ok(id.to_string())
+        Ok(id.display().to_string())
     }
 
     /// Retrieves the cached name of the underlying UI framework.
     pub fn get_cached_framework_id(&self) -> Result<String> {
         let id = unsafe { self.element.CachedFrameworkId()? };
 
-        Ok(id.to_string())
+        Ok(id.display().to_string())
     }
 
     /// Indicates whether the element is required to be filled out on a form.
@@ -887,14 +887,14 @@ impl UIElement {
     pub fn get_item_status(&self) -> Result<String> {
         let status = unsafe { self.element.CurrentItemStatus()? };
 
-        Ok(status.to_string())
+        Ok(status.display().to_string())
     }
 
     /// Retrieves the cached description of the status of an item in an element.
     pub fn get_cached_item_status(&self) -> Result<String> {
         let status = unsafe { self.element.CachedItemStatus()? };
 
-        Ok(status.to_string())
+        Ok(status.display().to_string())
     }
 
     /// Retrieves the coordinates of the rectangle that completely encloses the element.
@@ -971,14 +971,14 @@ impl UIElement {
     pub fn get_provider_description(&self) -> Result<String> {
         let descr = unsafe { self.element.CurrentProviderDescription()? };
 
-        Ok(descr.to_string())
+        Ok(descr.display().to_string())
     }
 
     /// Retrieves a cached description of the provider for this element.
     pub fn get_cached_provider_description(&self) -> Result<String> {
         let descr = unsafe { self.element.CachedProviderDescription()? };
 
-        Ok(descr.to_string())
+        Ok(descr.display().to_string())
     }
 
     /// Sets the keyboard focus to this UI Automation element.
@@ -2611,7 +2611,7 @@ mod tests {
                 .unwrap();
             let element: &IUIAutomationElement = title_bar.as_ref();
             let automation_id = unsafe { element.CurrentAutomationId().unwrap() };
-            println!("{} -> {}", title_bar, automation_id);
+            println!("{} -> {}", title_bar, automation_id.display());
         }
     }
 
