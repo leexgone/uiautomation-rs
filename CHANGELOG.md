@@ -11,6 +11,12 @@ so changes to the derive crate are recorded under the corresponding `uiautomatio
 
 ## Unreleased
 
+### Changed
+
+- Declared `rust-version = "1.85"` in both crates, which is the floor that edition 2024 and the
+  `windows v0.101` dependency already impose. Building with an older toolchain now fails with a
+  clear MSRV error instead of a cascade of unrelated compiler errors.
+
 ## 0.26.0 - 2026-12-12
 
 ### Changed
